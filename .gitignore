@@ -8,3 +8,21 @@ wheels/
 
 # Virtual environments
 .venv
+.env
+*.env
+
+# Secrets & credentials
+profiles.yml
+.user.yml
+dbt_cloud.yml
+
+# OS & editor
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+logs/
+*.log

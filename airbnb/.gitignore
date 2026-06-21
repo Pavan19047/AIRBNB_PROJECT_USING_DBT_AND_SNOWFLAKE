@@ -1,6 +1,18 @@
+# dbt build artifacts
 dbt_packages/
 dbt_internal_packages/
 logs/
 target/
+
+# Secrets & credentials
 .env
 profiles.yml
+.user.yml
+dbt_cloud.yml
+
+# OS & editor
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo
