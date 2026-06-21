@@ -1,0 +1,33 @@
+name: airbnb
+
+profile: airbnb
+
+
+seed-paths: ["seeds"]
+model-paths: ["models"]
+macro-paths: ["macros"]
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+seeds:
+  # Builds seeds into '<your_schema_name>_raw'
+  airbnb:
+    +schema: raw
+
+models:
+  airbnb:
+    +static_analysis: strict
+    # Materialize staging models as views, and marts as tables
+    bronze:
+      +materialized: table
+      +schema: bronze
+    silver:
+      +materialized: incremental
+      +schema: silver
+    gold:
+      +materialized: table
+      +schema: gold
+
+      ephemeral:
+        +materialized: ephemeral
